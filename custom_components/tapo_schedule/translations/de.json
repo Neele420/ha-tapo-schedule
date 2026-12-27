@@ -1,0 +1,83 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Zeigt die auf deinen Tapo-Steckdosen gespeicherten Zeitpläne bei den Geräten der TP-Link-Integration an. Richte zuerst die TP-Link-Integration ein; eine eigene Anmeldung ist nicht nötig."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Bereits eingerichtet."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "schedule": {
+        "name": "Zeitplan"
+      }
+    },
+    "time": {
+      "on_time": {
+        "name": "Zeitplan an"
+      },
+      "off_time": {
+        "name": "Zeitplan aus"
+      }
+    }
+  },
+  "services": {
+    "get_rules": {
+      "name": "Zeitplan-Regeln lesen",
+      "description": "Liest die auf einem Tapo-Gerät gespeicherten Zeitplan-Regeln.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "TP-Link device."
+        }
+      }
+    },
+    "set_rule": {
+      "name": "Zeitplan-Regel ändern",
+      "description": "Ändert Start, Ende oder Aktiv einer gespeicherten Regel. Die Änderung wird zurückgelesen und geprüft.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "TP-Link device."
+        },
+        "rule_id": {
+          "name": "Rule id",
+          "description": "Id from get_rules, e.g. S1."
+        },
+        "start": {
+          "name": "Start",
+          "description": "New start time."
+        },
+        "end": {
+          "name": "End",
+          "description": "New end time."
+        },
+        "enable": {
+          "name": "Enabled",
+          "description": "Rule enabled."
+        }
+      }
+    },
+    "set_on_off_window": {
+      "name": "Tägliche Ein-/Ausschaltzeit setzen",
+      "description": "Verschiebt die tägliche Ein- und Ausschaltzeit eines Zeitplans aus einem täglichen An/Aus-Paar.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "TP-Link device."
+        },
+        "on": {
+          "name": "On",
+          "description": "Switch on at."
+        },
+        "off": {
+          "name": "Off",
+          "description": "Switch off at."
+        }
+      }
+    }
+  }
+}

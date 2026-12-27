@@ -1,0 +1,47 @@
+get_rules:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: tplink
+set_rule:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: tplink
+    rule_id:
+      required: true
+      example: S1
+      selector:
+        text:
+    start:
+      example: "07:00"
+      selector:
+        time:
+    end:
+      example: "01:00"
+      selector:
+        time:
+    enable:
+      selector:
+        boolean:
+set_on_off_window:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: tplink
+    "on":
+      required: true
+      example: "07:00"
+      selector:
+        time:
+    "off":
+      required: true
+      example: "01:00"
+      selector:
+        time:

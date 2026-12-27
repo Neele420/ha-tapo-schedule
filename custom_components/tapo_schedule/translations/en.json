@@ -1,0 +1,83 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Adds the schedules stored on your Tapo plugs to the devices of the TP-Link integration. Set up the TP-Link integration first; no extra login is needed."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Already configured."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "schedule": {
+        "name": "Schedule"
+      }
+    },
+    "time": {
+      "on_time": {
+        "name": "Schedule on"
+      },
+      "off_time": {
+        "name": "Schedule off"
+      }
+    }
+  },
+  "services": {
+    "get_rules": {
+      "name": "Get schedule rules",
+      "description": "Read the schedule rules stored on a Tapo device.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "TP-Link device."
+        }
+      }
+    },
+    "set_rule": {
+      "name": "Change a schedule rule",
+      "description": "Change start, end or enable of one stored rule. The change is read back and checked.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "TP-Link device."
+        },
+        "rule_id": {
+          "name": "Rule id",
+          "description": "Id from get_rules, e.g. S1."
+        },
+        "start": {
+          "name": "Start",
+          "description": "New start time."
+        },
+        "end": {
+          "name": "End",
+          "description": "New end time."
+        },
+        "enable": {
+          "name": "Enabled",
+          "description": "Rule enabled."
+        }
+      }
+    },
+    "set_on_off_window": {
+      "name": "Set daily on/off times",
+      "description": "Move the daily on and off time of a schedule that is one daily on/off pair.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "TP-Link device."
+        },
+        "on": {
+          "name": "On",
+          "description": "Switch on at."
+        },
+        "off": {
+          "name": "Off",
+          "description": "Switch off at."
+        }
+      }
+    }
+  }
+}
