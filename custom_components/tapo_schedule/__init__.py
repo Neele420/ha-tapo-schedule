@@ -55,10 +55,19 @@ async def async_setup_entry(hass: HomeAssistant, entry: TapoScheduleConfigEntry)
         await coordinator.async_config_entry_first_refresh()
         coordinators[tplink_entry.entry_id] = coordinator
     entry.runtime_data = coordinators
+    _remove_own_devices(hass, entry)
     _LOGGER.info("Tapo schedules found on %d device(s)", len(coordinators))
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     _register_services(hass)
     return True
+
+
+def _remove_own_devices(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Drop devices that only this entry created (version 0.1.0 made duplicates)."""
+    registry = dr.async_get(hass)
+    for device in dr.async_entries_for_config_entry(registry, entry.entry_id):
+        if device.config_entries == {entry.entry_id}:
+            registry.async_update_device(device.id, remove_config_entry_id=entry.entry_id)
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: TapoScheduleConfigEntry) -> bool:

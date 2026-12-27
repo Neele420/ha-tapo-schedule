@@ -50,6 +50,13 @@ def target_state(rule: dict[str, Any]) -> bool | None:
     return None
 
 
+def has_end(rule: dict[str, Any]) -> bool:
+    """True if the rule also acts at an end time (e_action other than none)."""
+    e_type = str(rule.get("e_type", "none")).lower()
+    e_action = str(rule.get("e_action", "")).lower()
+    return e_type not in ("none", "") and e_action not in ("none", "") and rule.get("e_min") is not None
+
+
 def describe_rule(rule: dict[str, Any]) -> str:
     """Return a short human readable description of one rule."""
     s_type = str(rule.get("s_type", "normal")).lower()
@@ -61,8 +68,7 @@ def describe_rule(rule: dict[str, Any]) -> str:
     state = target_state(rule)
     action = {True: "on", False: "off", None: "?"}[state]
     text = f"{when} {action}"
-    e_type = str(rule.get("e_type", "none")).lower()
-    if e_type not in ("none", "") and rule.get("e_min") is not None:
+    if has_end(rule):
         text += f" until {fmt_min(rule['e_min'])}"
     if str(rule.get("mode", "repeat")).lower() == "repeat":
         mask = int(rule.get("week_day", 0) or 0)
@@ -91,7 +97,7 @@ def on_off_window(rules: list[dict[str, Any]]) -> tuple[int, int] | None:
     ]
     if len(daily) == 1:
         rule = daily[0]
-        if target_state(rule) is True and str(rule.get("e_type", "none")).lower() == "normal":
+        if target_state(rule) is True and has_end(rule) and str(rule.get("e_type")).lower() == "normal":
             return int(rule["s_min"]), int(rule["e_min"])
         return None
     ons = [r for r in daily if target_state(r) is True]

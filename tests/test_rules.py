@@ -35,7 +35,7 @@ def test_pair_window():
 
 
 def test_single_rule_with_end():
-    rules = [rule("S1", 780, True, e_type="normal", e_min=60)]
+    rules = [rule("S1", 780, True, e_type="normal", e_min=60, e_action="off")]
     assert R.on_off_window(rules) == (780, 60)
 
 
@@ -73,3 +73,12 @@ def test_same_schedule():
     b = [rule("S9", 60, False), rule("S8", 420, True)]
     assert R.same_schedule(a, b)
     assert not R.same_schedule(a, [rule("S1", 421, True), rule("S2", 60, False)])
+
+
+def test_real_p115_rules():
+    """Rules as a P115 reports them: e_type normal, but e_action none."""
+    on = rule("S1", 780, True, e_type="normal", e_min=0, e_action="none")
+    off = rule("S2", 60, False, e_type="normal", e_min=0, e_action="none")
+    assert R.describe_rule(on) == "13:00 on"
+    assert R.on_off_window([on, off]) == (780, 60)
+    assert R.on_off_window([on]) is None
