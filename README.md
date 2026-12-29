@@ -1,5 +1,6 @@
 # Tapo Schedules for Home Assistant
 
+[![Release](https://img.shields.io/github/v/release/Neele420/ha-tapo-schedule?label=release)](https://github.com/Neele420/ha-tapo-schedule/releases)
 [![Tests](https://github.com/Neele420/ha-tapo-schedule/actions/workflows/tests.yml/badge.svg)](https://github.com/Neele420/ha-tapo-schedule/actions/workflows/tests.yml)
 [![Hassfest](https://github.com/Neele420/ha-tapo-schedule/actions/workflows/hassfest.yml/badge.svg)](https://github.com/Neele420/ha-tapo-schedule/actions/workflows/hassfest.yml)
 [![HACS](https://github.com/Neele420/ha-tapo-schedule/actions/workflows/hacs.yml/badge.svg)](https://github.com/Neele420/ha-tapo-schedule/actions/workflows/hacs.yml)
