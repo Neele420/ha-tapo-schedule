@@ -9,15 +9,16 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from datetime import timedelta
-from typing import Any
+from datetime import datetime, timedelta
+from typing import Any, NoReturn
 
 from homeassistant.config_entries import ConfigEntry, ConfigEntryState
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+from homeassistant.util import dt as dt_util
 
 from . import rules as R
-from .const import DOMAIN, PAGE_LIMIT, SCAN_INTERVAL_MIN
+from .const import DOMAIN, PAGE_LIMIT, RETRY_INTERVAL_MIN, SCAN_INTERVAL_MIN
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -55,6 +56,7 @@ class TapoScheduleCoordinator(DataUpdateCoordinator[list[dict[str, Any]]]):
         self.tplink_entry = tplink_entry
         self.max_count: int | None = None
         self._write_lock = asyncio.Lock()
+        self._failing_since: datetime | None = None
 
     @property
     def device(self) -> Any:
@@ -97,9 +99,26 @@ class TapoScheduleCoordinator(DataUpdateCoordinator[list[dict[str, Any]]]):
 
     async def _async_update_data(self) -> list[dict[str, Any]]:
         try:
-            return await self.read_rules()
+            rules = await self.read_rules()
         except TapoScheduleError as err:
-            raise UpdateFailed(str(err)) from err
+            self._handle_failure(err)
+        if self._failing_since is not None:
+            _LOGGER.info("Schedule of %s readable again", self.tplink_entry.title)
+        self._failing_since = None
+        self.update_interval = timedelta(minutes=SCAN_INTERVAL_MIN)
+        return rules
+
+    def _handle_failure(self, err: TapoScheduleError) -> NoReturn:
+        """A failed read shows the schedule as unavailable right away.
+
+        Meanwhile we ask again every minute instead of waiting for the next
+        regular poll, so the schedule is back soon after the plug is (e.g.
+        after it was re-plugged and restarted).
+        """
+        if self._failing_since is None:
+            self._failing_since = dt_util.utcnow()
+        self.update_interval = timedelta(minutes=RETRY_INTERVAL_MIN)
+        raise UpdateFailed(str(err)) from err
 
     async def edit_rule(self, rule_id: str, **changes: Any) -> list[dict[str, Any]]:
         """Change one rule and verify the change by reading the schedule back."""

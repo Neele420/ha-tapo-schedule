@@ -3,6 +3,7 @@
 DOMAIN = "tapo_schedule"
 TPLINK_DOMAIN = "tplink"
 SCAN_INTERVAL_MIN = 10
+RETRY_INTERVAL_MIN = 1  # after a failed read, ask again every minute
 PAGE_LIMIT = 20  # safety stop for pagination
 
 SERVICE_GET_RULES = "get_rules"
